@@ -1,27 +1,27 @@
 class PragmaAi < Formula
   desc "Pragma AI CLI — sync AI assistant configuration for Pragma projects"
   homepage "https://github.com/somospragma/pragma-ai-cli-formula"
-  version "2.0.2-dev"
+  version "2.1.0-dev"
 
   on_macos do
     on_arm do
-      url "https://registry-dev.pragma.com.co/repository/pragma-raw-dev-releases/pragma-ai-cli/2.0.2-dev/pragma-ai-cli_2.0.2-dev_darwin_arm64.tar.gz"
-      sha256 "0c032bdb37734096c52292920dc26e2aadaa78b8c521407690b2225afe62f21e"
+      url "https://registry-dev.pragma.com.co/repository/pragma-raw-dev-releases/pragma-ai-cli/2.1.0-dev/pragma-ai-cli_2.1.0-dev_darwin_arm64.tar.gz"
+      sha256 "c90b2d8824073d7440d9d11cfe48e663a97c57e54c9d9b6955588784888300e1"
     end
     on_intel do
-      url "https://registry-dev.pragma.com.co/repository/pragma-raw-dev-releases/pragma-ai-cli/2.0.2-dev/pragma-ai-cli_2.0.2-dev_darwin_amd64.tar.gz"
-      sha256 "fc9b34eb3d2403a24d9f071b6fcb1b1a04c3532671bef8e3eb8bd3da5142e77e"
+      url "https://registry-dev.pragma.com.co/repository/pragma-raw-dev-releases/pragma-ai-cli/2.1.0-dev/pragma-ai-cli_2.1.0-dev_darwin_amd64.tar.gz"
+      sha256 "1aa0e016be85c2c9abd1c869e67e6ee6756536fd65c05749e261828352fee43b"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://registry-dev.pragma.com.co/repository/pragma-raw-dev-releases/pragma-ai-cli/2.0.2-dev/pragma-ai-cli_2.0.2-dev_linux_arm64.tar.gz"
-      sha256 "e57bf5dec08a8bd2f69ad641e3c1a39b48301283093b3dc6054e91f532ded37b"
+      url "https://registry-dev.pragma.com.co/repository/pragma-raw-dev-releases/pragma-ai-cli/2.1.0-dev/pragma-ai-cli_2.1.0-dev_linux_arm64.tar.gz"
+      sha256 "dcbcca5106e7ad8abddbfb82adc671f01cdaaa6c39b6d75373e8b97023c387e6"
     end
     on_intel do
-      url "https://registry-dev.pragma.com.co/repository/pragma-raw-dev-releases/pragma-ai-cli/2.0.2-dev/pragma-ai-cli_2.0.2-dev_linux_amd64.tar.gz"
-      sha256 "79eedfd0bdce0a4b5644456bf3492d181a6166ce77567a5e6606a193581d8006"
+      url "https://registry-dev.pragma.com.co/repository/pragma-raw-dev-releases/pragma-ai-cli/2.1.0-dev/pragma-ai-cli_2.1.0-dev_linux_amd64.tar.gz"
+      sha256 "6578dc0012e50d167d181558700ac915b37c60b42fb768a96693ab4c311b37fd"
     end
   end
 
