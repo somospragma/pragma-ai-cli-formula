@@ -1,12 +1,12 @@
 {
-  "version": "2.1.0-dev",
+  "version": "2.5.3-dev",
   "description": "Pragma AI CLI — AI Skill Market para pragmáticos",
   "homepage": "https://github.com/somospragma/pragma-ai-cli-formula",
   "license": "Proprietary",
   "architecture": {
     "64bit": {
-      "url": "https://registry-dev.pragma.com.co/repository/pragma-raw-dev-releases/pragma-ai-cli/2.1.0-dev/pragma-ai-cli_2.1.0-dev_windows_amd64.zip",
-      "hash": "e5ee2fea27fe0ddb1de560458df9dcb0ec53a64f4f4af1c4ca693c707cea6032"
+      "url": "https://registry-dev.pragma.com.co/repository/pragma-raw-dev-releases/pragma-ai-cli/2.5.3-dev/pragma-ai-cli_2.5.3-dev_windows_amd64.zip",
+      "hash": "8639052de7c8fd852b8249c909994d8ac3c82fac5814108e023ef2213b8267a0"
     }
   },
   "bin": ["pragma-ai.exe", "pragma-ai-gui.exe", "pragma-ai-telemetry.exe"],
