@@ -1,27 +1,47 @@
+# A 401 from the private registry means the user's Nexus User Token in
+# ~/.netrc is stale; replace curl's bare error with actionable steps.
+class PragmaNexusDownloadStrategy < CurlDownloadStrategy
+  NEXUS_UNAUTHORIZED_MESSAGE = <<~MSG.freeze
+    El registro de Pragma (registry.pragma.com.co) respondió 401 (no autorizado): tu User Token probablemente expiró o fue regenerado.
+    1. Regenera tu User Token en el registro de Pragma (Nexus → User Token).
+    2. Actualiza login y password de "machine registry.pragma.com.co" en ~/.netrc.
+    3. Verifica que HOMEBREW_CURLRC=1 esté exportada y que ~/.curlrc contenga --netrc.
+    4. Reintenta: brew upgrade pragma-ai (guía: docs/nexus-credentials.md)
+  MSG
+
+  def fetch(timeout: nil)
+    super
+  rescue CurlDownloadStrategyError, ErrorDuringExecution => e
+    raise unless e.message.match?(/\b401\b/)
+
+    raise CurlDownloadStrategyError.new(url, NEXUS_UNAUTHORIZED_MESSAGE)
+  end
+end
+
 class PragmaAi < Formula
   desc "Pragma AI CLI — sync AI assistant configuration for Pragma projects"
   homepage "https://github.com/somospragma/pragma-ai-cli-formula"
-  version "1.8.0"
+  version "1.9.1"
 
   on_macos do
     on_arm do
-      url "https://registry.pragma.com.co/repository/pragma-raw-releases/pragma-ai-cli/1.8.0/pragma-ai-cli_1.8.0_darwin_arm64.tar.gz"
-      sha256 "4ef3b4e0f34f8d9c54b4769e767c68dd42b5ecca6441e6abe4fd42ecf5fa377f"
+      url "https://registry.pragma.com.co/repository/pragma-raw-releases/pragma-ai-cli/1.9.1/pragma-ai-cli_1.9.1_darwin_arm64.tar.gz", using: PragmaNexusDownloadStrategy
+      sha256 "4365d6a243f006bc7b7e92178e17a4bac18bcc7cc2a10958d11dd631cb89c8cf"
     end
     on_intel do
-      url "https://registry.pragma.com.co/repository/pragma-raw-releases/pragma-ai-cli/1.8.0/pragma-ai-cli_1.8.0_darwin_amd64.tar.gz"
-      sha256 "30fc6881cdfa65c514cd8a9defd55277a991c112bf976033f1bfd1fc2334d192"
+      url "https://registry.pragma.com.co/repository/pragma-raw-releases/pragma-ai-cli/1.9.1/pragma-ai-cli_1.9.1_darwin_amd64.tar.gz", using: PragmaNexusDownloadStrategy
+      sha256 "055759c8ffe34800671657268d36679f6eb5624a553256057ce1317a87c9949b"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://registry.pragma.com.co/repository/pragma-raw-releases/pragma-ai-cli/1.8.0/pragma-ai-cli_1.8.0_linux_arm64.tar.gz"
-      sha256 "a93fa4f7d0a4ff0b203dd60ec8afd1f981a3909b8842963ccaf043b4c4316be4"
+      url "https://registry.pragma.com.co/repository/pragma-raw-releases/pragma-ai-cli/1.9.1/pragma-ai-cli_1.9.1_linux_arm64.tar.gz", using: PragmaNexusDownloadStrategy
+      sha256 "a49961d835e7a139a26eb270234a331f551f2f72685b148f2a00032cb259980a"
     end
     on_intel do
-      url "https://registry.pragma.com.co/repository/pragma-raw-releases/pragma-ai-cli/1.8.0/pragma-ai-cli_1.8.0_linux_amd64.tar.gz"
-      sha256 "6e99b7b69535ac4cb927b6423fc82ef1f937f28f61efe93fcc7215a75ce2f0bd"
+      url "https://registry.pragma.com.co/repository/pragma-raw-releases/pragma-ai-cli/1.9.1/pragma-ai-cli_1.9.1_linux_amd64.tar.gz", using: PragmaNexusDownloadStrategy
+      sha256 "51271de0309a7637c956217e84089b58df8ab9e8a9f2d96b53a6449f567ae0c6"
     end
   end
 
@@ -44,7 +64,7 @@ class PragmaAi < Formula
     <<~EOS
       Pragma AI has been installed successfully.
 
-      Background services have been configured to sync your assets every 24 hours.
+      Background services have been configured to sync your assets every 4 hours.
 
       Available commands:
         pragma-ai       — CLI (terminal)
@@ -59,6 +79,6 @@ class PragmaAi < Formula
   end
 
   test do
-    system "\#{bin}/pragma-ai", "version"
+    system "#{bin}/pragma-ai", "version"
   end
 end
