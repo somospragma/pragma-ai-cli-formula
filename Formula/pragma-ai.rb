@@ -21,27 +21,27 @@ end
 class PragmaAi < Formula
   desc "Pragma AI CLI — sync AI assistant configuration for Pragma projects"
   homepage "https://github.com/somospragma/pragma-ai-cli-formula"
-  version "1.9.1-dev"
+  version "1.9.2-dev"
 
   on_macos do
     on_arm do
-      url "https://registry-dev.pragma.com.co/repository/pragma-raw-dev-releases/pragma-ai-cli/1.9.1-dev/pragma-ai-cli_1.9.1-dev_darwin_arm64.tar.gz", using: PragmaNexusDownloadStrategy
-      sha256 "ce26be2a3fdde89dbd755ce23f900997a236df3c16209d6e1b4ddf9a74db8996"
+      url "https://registry-dev.pragma.com.co/repository/pragma-raw-dev-releases/pragma-ai-cli/1.9.2-dev/pragma-ai-cli_1.9.2-dev_darwin_arm64.tar.gz", using: PragmaNexusDownloadStrategy
+      sha256 "282ce0afa8826dc7836453d6790ae2673a9b2d4f3b37680ffe5d5ee82529940f"
     end
     on_intel do
-      url "https://registry-dev.pragma.com.co/repository/pragma-raw-dev-releases/pragma-ai-cli/1.9.1-dev/pragma-ai-cli_1.9.1-dev_darwin_amd64.tar.gz", using: PragmaNexusDownloadStrategy
-      sha256 "f0fa0ebbf3b693afef7c8e02989f6f8d6b17d62c5dc48c571087a2fe8fb6a93d"
+      url "https://registry-dev.pragma.com.co/repository/pragma-raw-dev-releases/pragma-ai-cli/1.9.2-dev/pragma-ai-cli_1.9.2-dev_darwin_amd64.tar.gz", using: PragmaNexusDownloadStrategy
+      sha256 "e20586326cc2b33715f6b97e82686158eb3b7c0229c782c8c67970d355adafdb"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://registry-dev.pragma.com.co/repository/pragma-raw-dev-releases/pragma-ai-cli/1.9.1-dev/pragma-ai-cli_1.9.1-dev_linux_arm64.tar.gz", using: PragmaNexusDownloadStrategy
-      sha256 "9669129865c42fbbe69a1c5327f7b78ea2dfae6dbbe64ce8c6394703365e9633"
+      url "https://registry-dev.pragma.com.co/repository/pragma-raw-dev-releases/pragma-ai-cli/1.9.2-dev/pragma-ai-cli_1.9.2-dev_linux_arm64.tar.gz", using: PragmaNexusDownloadStrategy
+      sha256 "774022574098a83027f2f33e3fe37d90e2c6e148dac85305bc74a63d251414c4"
     end
     on_intel do
-      url "https://registry-dev.pragma.com.co/repository/pragma-raw-dev-releases/pragma-ai-cli/1.9.1-dev/pragma-ai-cli_1.9.1-dev_linux_amd64.tar.gz", using: PragmaNexusDownloadStrategy
-      sha256 "98edfb5a0c87a1990cfec8c5ab0e660b5face3790e4889ba1576c0dedd0596db"
+      url "https://registry-dev.pragma.com.co/repository/pragma-raw-dev-releases/pragma-ai-cli/1.9.2-dev/pragma-ai-cli_1.9.2-dev_linux_amd64.tar.gz", using: PragmaNexusDownloadStrategy
+      sha256 "542023d2d1769d594d1745f123a105fca7f3afaa0b679e32ce8f6415634fbe44"
     end
   end
 
